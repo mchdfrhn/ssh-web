@@ -513,10 +513,11 @@ def page_pricing(c):
 
     y -= 25
     addons = [
-        ('Maintenance Bulanan', 'Rp 500.000/bulan', 'Update, backup, security patch'),
+        ('Maintenance & Monitoring', 'Rp 500.000/bulan', 'Update, backup, security, uptime monitoring'),
         ('SEO Content Writing', 'Rp 350.000/artikel', 'Artikel SEO 1000+ kata'),
         ('Social Media Setup', 'Rp 1.500.000', 'Setup IG, FB, TikTok bisnis'),
-        ('Foto Produk Profesional', 'Rp 1.000.000', 'Hingga 30 produk'),
+        ('Foto Produk Basic', 'Rp 500.000', '10 produk, 1 angle each'),
+        ('Foto Produk Premium', 'Rp 1.000.000', '20+ produk, multi-angle + lifestyle'),
         ('Training Tim', 'Rp 750.000', 'Sesi training 2 jam'),
     ]
     # Header
