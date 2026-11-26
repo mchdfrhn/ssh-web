@@ -28,3 +28,21 @@ test("isi valid membuka wa.me dengan pesan terformat", async ({ page }) => {
   expect(text).toContain("PT A#B");
   expect(text).toContain("Line two.");
 });
+
+test("JS form gagal dimuat: tombol kirim nonaktif dan data tidak masuk URL", async ({ page }) => {
+  await page.route("**/*.js", (r) => r.abort());
+  await page.goto("/mulai-proyek/");
+  const submit = page.getByRole("button", { name: /Kirim lewat WhatsApp/ });
+  await expect(submit).toBeDisabled();
+  await page.fill("#f-name", "Ana");
+  await page.fill("#f-email", "ana@example.com");
+  await page.press("#f-email", "Enter");
+  await page.waitForTimeout(300);
+  expect(page.url()).not.toContain("ana%40example.com");
+  expect(page.url()).not.toContain("name=");
+});
+
+test("JS form termuat: tombol kirim aktif", async ({ page }) => {
+  await page.goto("/mulai-proyek/");
+  await expect(page.getByRole("button", { name: /Kirim lewat WhatsApp/ })).toBeEnabled();
+});

@@ -60,7 +60,7 @@ export function initMotion(): void {
         root.classList.remove("motion-off");
         const duration = desktop ? 0.8 : 0.4;
 
-        gsap.fromTo(lines, { yPercent: 105 }, { yPercent: 0, duration: desktop ? 1 : 0.6, ease: "power4.out", stagger: 0.08, clearProps: "transform" });
+        gsap.fromTo(lines, { yPercent: 105, y: 0 }, { yPercent: 0, y: 0, duration: desktop ? 1 : 0.6, ease: "power4.out", stagger: 0.08 });
         reveal(revealEls, { y: desktop ? 16 : 10, duration });
         for (const el of counts) {
           ScrollTrigger.create({ trigger: el, start: "top 95%", once: true, onEnter: () => countUp(el, desktop ? 1.4 : 0.8) });

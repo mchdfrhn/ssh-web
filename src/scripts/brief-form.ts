@@ -8,6 +8,7 @@ export function initBriefForm(): void {
   if (!form) return;
   const locale = form.dataset.locale as Locale;
   const messages = JSON.parse(form.dataset.errors!) as Record<string, string>;
+  form.querySelector<HTMLButtonElement>("[data-brief-submit]")?.removeAttribute("disabled");
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();

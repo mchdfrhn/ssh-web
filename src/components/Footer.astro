@@ -42,7 +42,7 @@ const head = "mono text-[12px] text-muted mb-2";
       <p class:list={[head, "mt-4"]}>{s.footer.social}</p>
       <a class={link} href={social.linkedin} rel="noopener">LinkedIn</a>
       <a class={link} href={social.instagram} rel="noopener">Instagram</a>
-      <a class={link} href={social.github} rel="noopener">GitHub</a>
+      {social.github && <a class={link} href={social.github} rel="noopener">GitHub</a>}
     </div>
   </div>
   <div class="border-t border-line">

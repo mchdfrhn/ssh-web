@@ -7,7 +7,8 @@ export const contact = {
 };
 
 export const social = {
-  github: env.PUBLIC_SOCIAL_GITHUB_URL || "https://github.com",
-  linkedin: env.PUBLIC_SOCIAL_LINKEDIN_URL || "https://linkedin.com",
-  instagram: env.PUBLIC_SOCIAL_INSTAGRAM_URL || "https://instagram.com",
+  linkedin: env.PUBLIC_SOCIAL_LINKEDIN_URL || "https://www.linkedin.com/company/surupan-software-house",
+  instagram: env.PUBLIC_SOCIAL_INSTAGRAM_URL || "https://www.instagram.com/surupansh",
+  /** Optional; the GitHub link is hidden unless set. */
+  github: env.PUBLIC_SOCIAL_GITHUB_URL || "",
 };

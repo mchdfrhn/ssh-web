@@ -90,5 +90,5 @@ body {
 /* Initial states only while JS-driven motion is expected (see BaseLayout inline script + scripts/motion.ts). */
 html.js:not(.motion-off) [data-reveal],
 html.js:not(.motion-off) [data-draw] { opacity: 0; }
-html.js:not(.motion-off) [data-reveal-lines] [data-line] { transform: translateY(105%); }
+html.js:not(.motion-off):not(.motion-ready) [data-reveal-lines] [data-line] { transform: translateY(105%); }
 [data-count] { font-variant-numeric: tabular-nums; }

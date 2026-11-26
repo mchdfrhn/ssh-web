@@ -46,3 +46,22 @@ test.describe("modul JS gagal dimuat", () => {
     await expect.poll(async () => [...new Set(await opacities(page))], { timeout: 3500, intervals: [250] }).toEqual(["1"]);
   });
 });
+
+test.describe("headline hero", () => {
+  for (const [w, h] of [[390, 844], [1280, 800]] as const) {
+    test(`baris headline tetap terlihat setelah animasi (${w}px)`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto("/");
+      await page.waitForTimeout(2500);
+      const offsets = await page.$$eval("[data-reveal-lines] [data-line]", (els) =>
+        els.map((e) => {
+          const r = e.getBoundingClientRect();
+          const p = e.parentElement!.getBoundingClientRect();
+          return Math.round(r.top - p.top);
+        }),
+      );
+      expect(offsets.length).toBeGreaterThan(0);
+      for (const o of offsets) expect(Math.abs(o)).toBeLessThanOrEqual(1);
+    });
+  }
+});

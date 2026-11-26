@@ -2,17 +2,17 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/industri/:slug",
+      "source": "/industri/:slug/",
       "destination": "/layanan/",
       "permanent": true
     },
     {
-      "source": "/templates",
+      "source": "/templates/",
       "destination": "/karya/",
       "permanent": true
     },
     {
-      "source": "/templates/:path*",
+      "source": "/templates/:path*/",
       "destination": "/karya/",
       "permanent": true
     }
