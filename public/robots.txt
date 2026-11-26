@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ssh-dev.com/sitemap.xml
+Sitemap: https://surupan.tech/sitemap-index.xml

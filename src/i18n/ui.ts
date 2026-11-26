@@ -160,7 +160,7 @@ const id = {
     intro: "Sistem dan website yang sudah dipakai setiap hari oleh penggunanya.",
   },
   insights: {
-    pageTitle: "Insights — Surupan Software House",
+    pageTitle: "Insights & catatan — Surupan Software House",
     pageDescription:
       "Catatan Surupan tentang membangun sistem bisnis: kapan butuh sistem internal, apa yang harus diterima saat serah terima, dan lainnya.",
     heading: "Insights",
@@ -402,7 +402,7 @@ const en: UiStrings = {
     intro: "Systems and websites their users rely on every day.",
   },
   insights: {
-    pageTitle: "Insights — Surupan Software House",
+    pageTitle: "Insights & notes — Surupan Software House",
     pageDescription:
       "Notes from Surupan on building business software: when you need an internal system, what to receive at handover, and more.",
     heading: "Insights",

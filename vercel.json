@@ -1,11 +1,29 @@
 {
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/industri/:slug",
+      "destination": "/layanan/",
+      "permanent": true
+    },
+    {
+      "source": "/templates",
+      "destination": "/karya/",
+      "permanent": true
+    },
+    {
+      "source": "/templates/:path*",
+      "destination": "/karya/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://wa.me https://api.whatsapp.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me"
         },
         {
           "key": "X-Content-Type-Options",
