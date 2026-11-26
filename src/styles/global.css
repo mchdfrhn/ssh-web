@@ -86,3 +86,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
+
+/* Initial states only while JS-driven motion is expected (see BaseLayout inline script + scripts/motion.ts). */
+html.js:not(.motion-off) [data-reveal],
+html.js:not(.motion-off) [data-draw] { opacity: 0; }
+html.js:not(.motion-off) [data-reveal-lines] [data-line] { transform: translateY(105%); }
+[data-count] { font-variant-numeric: tabular-nums; }

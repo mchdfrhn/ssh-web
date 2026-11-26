@@ -30,6 +30,7 @@ const skip = locale === "id" ? "Langsung ke konten" : "Skip to content";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
       document.documentElement.classList.add("js");
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion-off");
       setTimeout(function () {
         var h = document.documentElement;
         if (!h.classList.contains("motion-ready")) h.classList.remove("js");
@@ -62,5 +63,9 @@ const skip = locale === "id" ? "Langsung ke konten" : "Skip to content";
       <slot />
     </main>
     <Footer locale={locale} />
+    <script>
+      import { initMotion } from "../scripts/motion";
+      initMotion();
+    </script>
   </body>
 </html>
