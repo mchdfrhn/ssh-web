@@ -1,0 +1,65 @@
+---
+import "@fontsource-variable/geist";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+
+type Locale = "id" | "en";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Relative path per locale for this page, e.g. { id: "/karya/", en: "/en/work/" } */
+  alternates: Record<Locale, string>;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const { locale, title, description, alternates, ogImage = "/og-image.png", noindex = false } = Astro.props;
+const site = Astro.site!;
+const abs = (p: string) => new URL(p, site).href;
+const canonical = abs(alternates[locale]);
+const skip = locale === "id" ? "Langsung ke konten" : "Skip to content";
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        var h = document.documentElement;
+        if (!h.classList.contains("motion-ready")) h.classList.remove("js");
+      }, 3000);
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="id" href={abs(alternates.id)} />
+    <link rel="alternate" hreflang="en" href={abs(alternates.en)} />
+    <link rel="alternate" hreflang="x-default" href={abs(alternates.id)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="theme-color" content="#0E0F0C" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Surupan Software House" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={abs(ogImage)} />
+    <meta property="og:locale" content={locale === "id" ? "id_ID" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{skip}</a>
+    <slot name="header" />
+    <main id="main">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>
