@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { alternates, localizePath, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import { getLocalized } from "../lib/content";
+import Button from "../components/Button.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+import HeroPanel from "../components/HeroPanel.astro";
+import ClientStrip from "../components/ClientStrip.astro";
+import WorkCard from "../components/WorkCard.astro";
+import ServiceRow from "../components/ServiceRow.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
+import InsightCard from "../components/InsightCard.astro";
+import CtaBlock from "../components/CtaBlock.astro";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = t(locale);
+const work = (await getLocalized("work", locale)).filter((w) => w.data.featured);
+const services = await getLocalized("services", locale);
+const insights = (await getLocalized("insights", locale)).slice(0, 2);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Surupan Software House",
+  alternateName: "SSH",
+  url: "https://surupan.tech/",
+  logo: "https://surupan.tech/brand/icon.png",
+};
+---
+<BaseLayout locale={locale} title={s.meta.homeTitle} description={s.meta.homeDescription} alternates={alternates("home")}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="container-x pt-14 sm:pt-20 lg:pt-24">
+    <p class="mono text-[12px] text-accent" data-reveal>{s.home.tag}</p>
+    <div class="mt-6 grid gap-12 lg:grid-cols-12 lg:gap-10 lg:items-end">
+      <div class="lg:col-span-7">
+        <h1 class="text-[clamp(2.4rem,6.4vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.045em]" data-reveal-lines>
+          {s.home.heroLines.map((line) => (
+            <span class="block overflow-hidden pb-[0.06em]"><span class="block" data-line>{line}</span></span>
+          ))}
+        </h1>
+        <p class="mt-7 max-w-[54ch] text-[16px] sm:text-[18px] leading-relaxed text-muted" data-reveal>{s.home.heroSub}</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row" data-reveal>
+          <Button href={localizePath("start", locale)}>{s.nav.start}</Button>
+          <Button href={localizePath("work", locale)} variant="ghost">{s.common.viewWork}</Button>
+        </div>
+      </div>
+      <HeroPanel locale={locale} class="lg:col-span-5" />
+    </div>
+    <div class="mt-14 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-4 mono text-[11px] text-muted" data-draw>
+      {s.home.heroFoot.map((f, i) => <span class:list={[i === 2 && "hidden sm:inline"]}>{f}</span>)}
+    </div>
+  </section>
+
+  <ClientStrip locale={locale} />
+
+  <section class="container-x mt-24 md:mt-32" aria-labelledby="work-title">
+    <SectionLabel index="01" label={s.home.workLabel} />
+    <div class="mt-5 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <h2 id="work-title" class="max-w-[22ch] text-[30px] sm:text-[40px] font-semibold leading-[1.05] tracking-[-0.035em]" data-reveal>{s.home.workTitle}</h2>
+      <a href={localizePath("work", locale)} class="mono text-[13px] text-muted hover:text-accent min-h-11 inline-flex items-center" data-reveal>{s.common.allWork} →</a>
+    </div>
+    <div class="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
+      {work.map((w, i) => <WorkCard entry={w} locale={locale} index={i + 1} />)}
+    </div>
+  </section>
+
+  <section class="container-x mt-24 md:mt-32" aria-labelledby="services-title">
+    <SectionLabel index="02" label={s.home.servicesLabel} />
+    <h2 id="services-title" class="mt-5 max-w-[22ch] text-[30px] sm:text-[40px] font-semibold leading-[1.05] tracking-[-0.035em]" data-reveal>{s.home.servicesTitle}</h2>
+    <div class="mt-10 border-b border-line">
+      {services.map((e, i) => <ServiceRow entry={e} index={i + 1} locale={locale} />)}
+    </div>
+  </section>
+
+  <section class="container-x mt-24 md:mt-32" aria-labelledby="process-title">
+    <SectionLabel index="03" label={s.home.processLabel} />
+    <div class="mt-5 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <h2 id="process-title" class="max-w-[22ch] text-[30px] sm:text-[40px] font-semibold leading-[1.05] tracking-[-0.035em]" data-reveal>{s.home.processTitle}</h2>
+      <a href={localizePath("process", locale)} class="mono text-[13px] text-muted hover:text-accent min-h-11 inline-flex items-center" data-reveal>{s.home.processLink} →</a>
+    </div>
+    <div class="mt-10"><ProcessSteps locale={locale} compact /></div>
+  </section>
+
+  {insights.length > 0 && (
+    <section class="container-x mt-24 md:mt-32" aria-labelledby="insights-title">
+      <SectionLabel index="04" label={s.home.insightsLabel} />
+      <h2 id="insights-title" class="mt-5 text-[30px] sm:text-[40px] font-semibold leading-[1.05] tracking-[-0.035em]" data-reveal>{s.home.insightsTitle}</h2>
+      <div class="mt-10 grid gap-10 md:grid-cols-2">
+        {insights.map((e) => <InsightCard entry={e} locale={locale} />)}
+      </div>
+    </section>
+  )}
+
+  <CtaBlock locale={locale} index="05" />
+</BaseLayout>

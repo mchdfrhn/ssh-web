@@ -1,0 +1,27 @@
+---
+import type { Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import { metrics } from "../data/metrics";
+import { getLocalized } from "../lib/content";
+interface Props { locale: Locale; class?: string }
+const { locale, class: cls = "" } = Astro.props;
+const s = t(locale).home;
+const work = await getLocalized("work", locale);
+const titleOf = (key: string) => work.find((w) => w.data.key === key)?.data.title ?? key;
+const rows = Object.values(metrics).map((m) => ({ ...m, project: titleOf(m.workKey) }));
+---
+<div class:list={["border border-line-strong bg-surface/80 mono", cls]} data-hero-panel data-reveal>
+  <div class="flex items-center justify-between border-b border-line px-4 py-3 text-[11px] text-muted">
+    <span>{s.panelTitle}</span>
+    <span class="flex items-center gap-2 text-accent"><span class="size-1.5 bg-accent" aria-hidden="true"></span>{s.panelStatus}</span>
+  </div>
+  <ul class="divide-y divide-line">
+    {rows.map((r) => (
+      <li class="px-4 py-4 sm:py-5 grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1">
+        <span class="text-[28px] sm:text-[34px] font-medium tracking-[-0.03em] text-text tabular-nums" data-count>{r.value}</span>
+        <span class="text-[12px] text-text">{r.label[locale]}</span>
+        <span class="col-span-2 text-[11px] text-muted truncate">{r.project}</span>
+      </li>
+    ))}
+  </ul>
+</div>

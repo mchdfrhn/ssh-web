@@ -1,0 +1,18 @@
+---
+import type { Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const logos = [
+  { src: "/logos/pusdatin.webp", alt: "Pusdatin Kementerian PU", w: 400, h: 44, cls: "h-5 sm:h-6" },
+  { src: "/logos/sttpu.webp", alt: "STT Pekerjaan Umum", w: 188, h: 70, cls: "h-8 sm:h-9" },
+];
+---
+<section class="container-x mt-16 md:mt-20" aria-label={t(locale).home.clientsLabel}>
+  <div class="flex flex-wrap items-center gap-x-10 gap-y-6 border-y border-line py-6" data-reveal>
+    <p class="mono text-[12px] text-muted">{t(locale).home.clientsLabel}</p>
+    {logos.map((l) => (
+      <img src={l.src} alt={l.alt} width={l.w} height={l.h} loading="lazy" class:list={[l.cls, "w-auto brightness-0 invert opacity-60"]} />
+    ))}
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { localizePath, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+interface Props { entry: CollectionEntry<"work">; locale: Locale; index?: number; eager?: boolean }
+const { entry, locale, index, eager = false } = Astro.props;
+const d = entry.data;
+const s = t(locale).common;
+const href = localizePath("workDetail", locale, { slug: d.pageSlug });
+const cat = d.category === "system" ? s.filterSystem : s.filterWebsite;
+---
+<a href={href} class="group flex flex-col gap-5" data-work-card data-category={d.category} data-reveal>
+  <div class="relative overflow-hidden border border-line-strong bg-surface aspect-[16/10]">
+    <Image
+      src={d.cover}
+      alt={d.coverAlt}
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 768px) 50vw, 100vw"
+      loading={eager ? "eager" : "lazy"}
+      class="h-full w-full object-cover object-top opacity-90 transition-[transform,opacity] duration-500 group-hover:opacity-100 group-hover:scale-[1.015]"
+      data-parallax
+    />
+  </div>
+  <div class="flex flex-col gap-2">
+    <p class="mono text-[12px] text-muted flex flex-wrap gap-x-3">
+      {index !== undefined && <span class="text-accent">{String(index).padStart(2, "0")}</span>}
+      <span>{cat}</span><span aria-hidden="true">·</span><span>{d.year}</span>
+    </p>
+    <h3 class="text-[22px] sm:text-[26px] font-semibold tracking-[-0.03em] leading-tight group-hover:text-accent transition-colors">{d.title}</h3>
+    <p class="text-muted text-[15px] leading-relaxed max-w-[52ch]">{d.summary}</p>
+    <p class="mono text-[11px] text-muted">{d.stack.join(" / ")}</p>
+  </div>
+</a>
