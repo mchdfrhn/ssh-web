@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { alternates, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import { contact } from "../env";
+import PageHeader from "../components/PageHeader.astro";
+import BriefForm from "../components/BriefForm.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = t(locale).start;
+---
+<BaseLayout locale={locale} title={s.pageTitle} description={s.pageDescription} alternates={alternates("start")}>
+  <PageHeader label={t(locale).nav.start.toLowerCase()} title={s.heading} intro={s.intro} />
+  <section class="container-x mt-14 grid gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-8">
+      <noscript><p class="mb-6 border border-line-strong p-4 text-muted">{s.noJs}</p></noscript>
+      <BriefForm locale={locale} />
+    </div>
+    <aside class="lg:col-span-4 lg:border-l lg:border-line lg:pl-10">
+      <SectionLabel index="→" label={s.directTitle.toLowerCase()} />
+      <dl class="mt-6 flex flex-col gap-5">
+        <div>
+          <dt class="mono text-[12px] text-muted">{s.whatsapp}</dt>
+          <dd><a href={`https://wa.me/${contact.whatsappNumber}`} rel="noopener" class="text-[18px] hover:text-accent min-h-11 inline-flex items-center">{contact.whatsappDisplay}</a></dd>
+        </div>
+        <div>
+          <dt class="mono text-[12px] text-muted">{s.email}</dt>
+          <dd><a href={`mailto:${contact.email}`} class="text-[18px] hover:text-accent min-h-11 inline-flex items-center break-all">{contact.email}</a></dd>
+        </div>
+      </dl>
+    </aside>
+  </section>
+</BaseLayout>

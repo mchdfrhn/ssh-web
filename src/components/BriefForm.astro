@@ -1,0 +1,80 @@
+---
+import type { Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import { contact } from "../env";
+import { projectTypes, timelines } from "../lib/whatsapp";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const f = t(locale).start.form;
+const input =
+  "w-full min-h-12 bg-bg border border-line-strong px-4 py-3 text-[16px] text-text placeholder:text-muted focus:border-accent focus:outline-none aria-[invalid=true]:border-red-400";
+const label = "mono text-[12px] text-muted";
+const text = [
+  { name: "name", label: f.name, type: "text", auto: "name" },
+  { name: "company", label: f.company, type: "text", auto: "organization" },
+  { name: "email", label: f.email, type: "email", auto: "email" },
+  { name: "whatsapp", label: f.whatsapp, type: "tel", auto: "tel" },
+] as const;
+---
+<form
+  class="grid gap-6"
+  novalidate
+  data-brief-form
+  data-locale={locale}
+  data-number={contact.whatsappNumber}
+  data-errors={JSON.stringify(f.errors)}
+>
+  <div class="grid gap-6 sm:grid-cols-2">
+    {text.map((x) => (
+      <div class="flex flex-col gap-2">
+        <label for={`f-${x.name}`} class={label}>{x.label}</label>
+        <input id={`f-${x.name}`} name={x.name} type={x.type} autocomplete={x.auto} required class={input} aria-describedby={`e-${x.name}`} />
+        <p id={`e-${x.name}`} class="text-[13px] text-red-300 empty:hidden" data-error-for={x.name}></p>
+      </div>
+    ))}
+  </div>
+
+  <fieldset class="flex flex-col gap-3" aria-describedby="e-projectType">
+    <legend class={label}>{f.projectType}</legend>
+    <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      {projectTypes.map((p) => (
+        <label class="flex min-h-12 cursor-pointer items-center gap-3 border border-line-strong px-4 text-[14px] has-[:checked]:border-accent has-[:checked]:text-accent has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent">
+          <input type="radio" name="projectType" value={p} class="sr-only" />
+          <span class="size-2.5 border border-current" aria-hidden="true"></span>{f.projectTypes[p]}
+        </label>
+      ))}
+    </div>
+    <p id="e-projectType" class="text-[13px] text-red-300 empty:hidden" data-error-for="projectType"></p>
+  </fieldset>
+
+  <div class="flex flex-col gap-2">
+    <label for="f-description" class={label}>{f.description}</label>
+    <p id="h-description" class="text-[13px] text-muted">{f.descriptionHint}</p>
+    <textarea id="f-description" name="description" rows="5" required class:list={[input, "resize-y"]} aria-describedby="h-description e-description"></textarea>
+    <p id="e-description" class="text-[13px] text-red-300 empty:hidden" data-error-for="description"></p>
+  </div>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div class="flex flex-col gap-2">
+      <label for="f-timeline" class={label}>{f.timeline} <span>({f.optional})</span></label>
+      <select id="f-timeline" name="timeline" class={input}>
+        <option value="">{f.timelines.none}</option>
+        {timelines.map((x) => <option value={x}>{f.timelines[x]}</option>)}
+      </select>
+    </div>
+    <div class="flex flex-col gap-2">
+      <label for="f-source" class={label}>{f.source} <span>({f.optional})</span></label>
+      <input id="f-source" name="source" type="text" class={input} />
+    </div>
+  </div>
+
+  <div>
+    <button type="submit" class="inline-flex min-h-12 items-center gap-2 bg-accent px-6 text-[15px] font-medium text-on-accent hover:bg-text transition-colors">
+      {f.submit} <span aria-hidden="true">→</span>
+    </button>
+  </div>
+</form>
+<script>
+  import { initBriefForm } from "../scripts/brief-form";
+  initBriefForm();
+</script>
