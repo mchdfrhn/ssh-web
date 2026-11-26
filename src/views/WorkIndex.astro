@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { alternates, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import { getLocalized } from "../lib/content";
+import PageHeader from "../components/PageHeader.astro";
+import WorkCard from "../components/WorkCard.astro";
+import CtaBlock from "../components/CtaBlock.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = t(locale);
+const work = await getLocalized("work", locale);
+const filters = [
+  { key: "all", label: s.common.filterAll },
+  { key: "system", label: s.common.filterSystem },
+  { key: "website", label: s.common.filterWebsite },
+];
+---
+<BaseLayout locale={locale} title={s.work.pageTitle} description={s.work.pageDescription} alternates={alternates("work")}>
+  <PageHeader label={s.nav.work.toLowerCase()} title={s.work.heading} intro={s.work.intro} />
+  <section class="container-x mt-12">
+    <div class="flex flex-wrap gap-2 border-b border-line pb-6" role="group" aria-label={s.nav.work} data-filters>
+      {filters.map((f, i) => (
+        <button
+          type="button"
+          data-filter={f.key}
+          aria-pressed={i === 0 ? "true" : "false"}
+          class="mono text-[13px] min-h-11 px-4 border border-line-strong text-muted aria-pressed:border-accent aria-pressed:text-accent"
+        >{f.label}</button>
+      ))}
+    </div>
+    <div class="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2" data-work-grid>
+      {work.map((w, i) => <WorkCard entry={w} locale={locale} index={i + 1} eager={i < 2} />)}
+    </div>
+  </section>
+  <CtaBlock locale={locale} />
+</BaseLayout>
+<script>
+  const group = document.querySelector("[data-filters]");
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-work-card]"));
+  group?.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-filter]");
+    if (!btn) return;
+    const key = btn.dataset.filter;
+    group.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    cards.forEach((c) => (c.hidden = key !== "all" && c.dataset.category !== key));
+  });
+</script>

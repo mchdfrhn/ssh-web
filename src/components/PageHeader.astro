@@ -1,0 +1,11 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+interface Props { index?: string; label: string; title: string; intro?: string }
+const { index = "//", label, title, intro } = Astro.props;
+---
+<section class="container-x pt-14 sm:pt-20">
+  <SectionLabel index={index} label={label} />
+  <h1 class="mt-5 max-w-[20ch] text-[clamp(2.2rem,6vw,4.25rem)] font-semibold leading-[1] tracking-[-0.045em]" data-reveal>{title}</h1>
+  {intro && <p class="mt-6 max-w-[60ch] text-[17px] leading-relaxed text-muted" data-reveal>{intro}</p>}
+  <slot />
+</section>

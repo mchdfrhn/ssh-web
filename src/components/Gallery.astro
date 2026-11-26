@@ -1,0 +1,16 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props { items: { src: ImageMetadata; caption: string }[] }
+const { items } = Astro.props;
+---
+<div class="grid gap-10">
+  {items.map((g) => (
+    <figure class="flex flex-col gap-3" data-reveal>
+      <div class="border border-line-strong bg-surface overflow-hidden">
+        <Image src={g.src} alt={g.caption} widths={[480, 900, 1400]} sizes="(min-width: 1024px) 66vw, 100vw" loading="lazy" class="w-full h-auto" />
+      </div>
+      <figcaption class="mono text-[12px] text-muted">{g.caption}</figcaption>
+    </figure>
+  ))}
+</div>
