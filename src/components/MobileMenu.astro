@@ -1,0 +1,42 @@
+---
+import { localizePath, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import LangSwitch from "./LangSwitch.astro";
+import Button from "./Button.astro";
+interface Props { locale: Locale; alternates: Record<Locale, string>; links: { href: string; label: string }[] }
+const { locale, alternates, links } = Astro.props;
+const s = t(locale).nav;
+---
+<div class="lg:hidden">
+  <button
+    type="button"
+    class="mono text-[13px] min-h-11 min-w-11 px-3 border border-line-strong text-text"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+    data-menu-toggle
+    data-label-open={s.menu}
+    data-label-close={s.close}
+  >{s.menu}</button>
+  <div
+    id="mobile-menu"
+    class="fixed inset-x-0 top-16 bottom-0 z-50 bg-bg border-t border-line overflow-y-auto"
+    hidden
+    data-menu-panel
+  >
+    <nav aria-label="Menu" class="container-x py-8 flex flex-col">
+      {links.map((l, i) => (
+        <a href={l.href} class="flex items-baseline gap-4 py-4 border-b border-line text-[26px] font-medium tracking-[-0.03em]">
+          <span class="mono text-[12px] text-accent">0{i + 1}</span>{l.label}
+        </a>
+      ))}
+      <div class="mt-8 flex flex-col gap-6">
+        <Button href={localizePath("start", locale)} class="w-full">{s.start}</Button>
+        <LangSwitch locale={locale} alternates={alternates} />
+      </div>
+    </nav>
+  </div>
+</div>
+<script>
+  import { initMenu } from "../scripts/menu";
+  initMenu();
+</script>

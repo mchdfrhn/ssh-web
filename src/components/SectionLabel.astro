@@ -1,0 +1,7 @@
+---
+interface Props { index: string; label: string; class?: string }
+const { index, label, class: cls = "" } = Astro.props;
+---
+<p class:list={["mono text-[12px] tracking-wide text-muted flex items-center gap-3", cls]} data-reveal>
+  <span class="text-accent">{index}</span><span aria-hidden="true">/</span><span>{label}</span>
+</p>

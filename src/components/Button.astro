@@ -1,0 +1,20 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "ghost";
+  mono?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = "primary", mono = false, class: cls = "", ...rest } = Astro.props;
+const base =
+  "inline-flex items-center justify-center gap-2 min-h-11 px-5 text-[14px] font-medium transition-colors duration-200 whitespace-nowrap";
+const styles = {
+  primary: "bg-accent text-on-accent hover:bg-text",
+  ghost: "border border-line-strong text-text hover:border-text",
+};
+---
+<a href={href} class:list={[base, styles[variant], mono && "mono text-[13px]", cls]} {...rest}>
+  <slot />
+  <span aria-hidden="true">→</span>
+</a>

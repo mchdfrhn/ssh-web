@@ -1,0 +1,54 @@
+---
+import { localizePath, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import { getLocalized } from "../lib/content";
+import { contact, social } from "../env";
+import Wordmark from "./Wordmark.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = t(locale);
+const sectors = await getLocalized("sectors", locale);
+const services = await getLocalized("services", locale);
+const year = new Date().getFullYear();
+const col = "flex flex-col gap-1 text-[14px]";
+const link = "text-muted hover:text-text inline-flex min-h-9 items-center";
+const head = "mono text-[12px] text-muted mb-2";
+---
+<footer class="mt-24 border-t border-line">
+  <div class="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
+    <div class="lg:col-span-4 flex flex-col gap-4">
+      <Wordmark locale={locale} />
+      <p class="text-[14px] text-muted max-w-[32ch]">{s.footer.tagline}</p>
+    </div>
+    <div class:list={[col, "lg:col-span-2"]}>
+      <p class={head}>{s.footer.services}</p>
+      {services.map((e) => <a class={link} href={localizePath("serviceDetail", locale, { slug: e.data.pageSlug })}>{e.data.title}</a>)}
+    </div>
+    <div class:list={[col, "lg:col-span-2"]}>
+      <p class={head}>{s.footer.sectors}</p>
+      {sectors.map((e) => <a class={link} href={localizePath("sectorDetail", locale, { slug: e.data.pageSlug })}>{e.data.title}</a>)}
+    </div>
+    <div class:list={[col, "lg:col-span-2"]}>
+      <p class={head}>{s.footer.company}</p>
+      <a class={link} href={localizePath("work", locale)}>{s.nav.work}</a>
+      <a class={link} href={localizePath("process", locale)}>{s.nav.process}</a>
+      <a class={link} href={localizePath("about", locale)}>{s.nav.about}</a>
+      <a class={link} href={localizePath("insights", locale)}>{s.nav.insights}</a>
+    </div>
+    <div class:list={[col, "lg:col-span-2"]}>
+      <p class={head}>{s.footer.contact}</p>
+      <a class={link} href={`https://wa.me/${contact.whatsappNumber}`} rel="noopener">{contact.whatsappDisplay}</a>
+      <a class={link} href={`mailto:${contact.email}`}>{contact.email}</a>
+      <p class:list={[head, "mt-4"]}>{s.footer.social}</p>
+      <a class={link} href={social.linkedin} rel="noopener">LinkedIn</a>
+      <a class={link} href={social.instagram} rel="noopener">Instagram</a>
+      <a class={link} href={social.github} rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="container-x py-6 mono text-[12px] text-muted flex flex-wrap justify-between gap-2">
+      <span>© {year} {s.footer.rights}</span>
+      <span>surupan.tech</span>
+    </div>
+  </div>
+</footer>

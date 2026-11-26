@@ -1,0 +1,23 @@
+---
+import type { Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+interface Props { locale: Locale; alternates: Record<Locale, string>; class?: string }
+const { locale, alternates, class: cls = "" } = Astro.props;
+const items: Locale[] = ["id", "en"];
+---
+<nav aria-label={t(locale).nav.language} class:list={["mono text-[12px] flex items-center", cls]}>
+  <span aria-hidden="true" class="text-muted">[</span>
+  {items.map((l, i) => (
+    <>
+      {i > 0 && <span aria-hidden="true" class="text-muted">|</span>}
+      <a
+        href={alternates[l]}
+        hreflang={l}
+        lang={l}
+        aria-current={l === locale ? "true" : undefined}
+        class:list={["inline-flex items-center justify-center min-w-11 min-h-11 uppercase", l === locale ? "text-text" : "text-muted hover:text-text"]}
+      >{l}</a>
+    </>
+  ))}
+  <span aria-hidden="true" class="text-muted">]</span>
+</nav>

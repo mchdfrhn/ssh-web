@@ -1,0 +1,36 @@
+---
+import { localizePath, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import Wordmark from "./Wordmark.astro";
+import LangSwitch from "./LangSwitch.astro";
+import Button from "./Button.astro";
+import MobileMenu from "./MobileMenu.astro";
+interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const s = t(locale).nav;
+const current = Astro.url.pathname;
+const links = (["work", "services", "process", "about", "insights"] as const).map((k) => ({
+  href: localizePath(k, locale),
+  label: s[k],
+}));
+const isActive = (href: string) => current.startsWith(href) && href !== localizePath("home", locale);
+---
+<header class="relative z-40 border-b border-line bg-bg/90">
+  <div class="container-x flex h-16 items-center justify-between gap-6">
+    <Wordmark locale={locale} />
+    <nav aria-label="Utama" class="hidden lg:flex items-center gap-1">
+      {links.map((l) => (
+        <a
+          href={l.href}
+          aria-current={isActive(l.href) ? "page" : undefined}
+          class:list={["px-3 min-h-11 inline-flex items-center text-[14px] transition-colors", isActive(l.href) ? "text-text" : "text-muted hover:text-text"]}
+        >{l.label}</a>
+      ))}
+    </nav>
+    <div class="hidden lg:flex items-center gap-4">
+      <LangSwitch locale={locale} alternates={alternates} />
+      <Button href={localizePath("start", locale)}>{s.start}</Button>
+    </div>
+    <MobileMenu locale={locale} alternates={alternates} links={links} />
+  </div>
+</header>

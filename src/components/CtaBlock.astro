@@ -1,0 +1,21 @@
+---
+import { localizePath, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import Button from "./Button.astro";
+import SectionLabel from "./SectionLabel.astro";
+interface Props { locale: Locale; index?: string }
+const { locale, index = "→" } = Astro.props;
+const s = t(locale).cta;
+---
+<section class="container-x mt-24 md:mt-32">
+  <div class="border border-line-strong bg-surface p-6 sm:p-10 md:p-14 grid gap-8 md:grid-cols-12 items-end">
+    <div class="md:col-span-8">
+      <SectionLabel index={index} label={s.label} />
+      <h2 class="mt-5 text-[28px] sm:text-[36px] md:text-[44px] font-semibold leading-[1.05] tracking-[-0.035em]" data-reveal>{s.title}</h2>
+      <p class="mt-4 text-muted max-w-[52ch]" data-reveal>{s.body}</p>
+    </div>
+    <div class="md:col-span-4 md:justify-self-end" data-reveal>
+      <Button href={localizePath("start", locale)}>{s.button}</Button>
+    </div>
+  </div>
+</section>
