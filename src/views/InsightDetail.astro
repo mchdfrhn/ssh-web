@@ -1,0 +1,27 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { alternates, localizePath, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import { counterpartSlugs } from "../lib/content";
+import CtaBlock from "../components/CtaBlock.astro";
+interface Props { entry: CollectionEntry<"insights">; locale: Locale }
+const { entry, locale } = Astro.props;
+const d = entry.data;
+const s = t(locale).common;
+const alts = alternates("insightDetail", await counterpartSlugs("insights", d.key));
+const { Content } = await render(entry);
+const date = d.date.toLocaleDateString(locale === "id" ? "id-ID" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+---
+<BaseLayout locale={locale} title={`${d.title} — Surupan`} description={d.description} alternates={alts}>
+  <article class="container-x pt-14 sm:pt-20">
+    <a href={localizePath("insights", locale)} class="mono text-[12px] text-muted hover:text-accent min-h-11 inline-flex items-center">← {s.backToInsights}</a>
+    <header class="mt-4 max-w-[70ch]">
+      <time datetime={d.date.toISOString().slice(0, 10)} class="mono text-[12px] text-muted">{s.published} · {date}</time>
+      <h1 class="mt-4 text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.04em]">{d.title}</h1>
+      <p class="mt-5 text-[18px] text-muted leading-relaxed">{d.description}</p>
+    </header>
+    <div class="prose-ssh mt-12 border-t border-line pt-10 text-[17px]"><Content /></div>
+  </article>
+  <CtaBlock locale={locale} />
+</BaseLayout>

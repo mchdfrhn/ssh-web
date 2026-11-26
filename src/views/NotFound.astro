@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { alternates } from "../i18n/routes";
+import { t } from "../i18n/ui";
+const id = t("id").notFound;
+const en = t("en").notFound;
+---
+<BaseLayout locale="id" title={id.title} description={id.body} alternates={alternates("home")} noindex>
+  <section class="container-x pt-20 pb-10 min-h-[50vh]">
+    <p class="mono text-[12px] text-accent">// 404</p>
+    <div data-nf="id">
+      <h1 class="mt-5 text-[clamp(2.2rem,6vw,4rem)] font-semibold leading-[1] tracking-[-0.045em]">{id.heading}</h1>
+      <p class="mt-5 text-muted text-[17px]">{id.body}</p>
+      <a href="/" class="mt-8 inline-flex min-h-11 items-center bg-accent px-5 text-on-accent font-medium">{id.home} →</a>
+    </div>
+    <div data-nf="en" hidden lang="en">
+      <p class="mt-5 text-[clamp(2.2rem,6vw,4rem)] font-semibold leading-[1] tracking-[-0.045em]">{en.heading}</p>
+      <p class="mt-5 text-muted text-[17px]">{en.body}</p>
+      <a href="/en/" class="mt-8 inline-flex min-h-11 items-center bg-accent px-5 text-on-accent font-medium">{en.home} →</a>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  import { localeFromPath } from "../i18n/routes";
+  if (localeFromPath(location.pathname) === "en") {
+    document.querySelector<HTMLElement>('[data-nf="id"]')!.hidden = true;
+    document.querySelector<HTMLElement>('[data-nf="en"]')!.hidden = false;
+    document.documentElement.lang = "en";
+  }
+</script>

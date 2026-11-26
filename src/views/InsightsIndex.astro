@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { alternates, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import { getLocalized } from "../lib/content";
+import PageHeader from "../components/PageHeader.astro";
+import InsightCard from "../components/InsightCard.astro";
+import CtaBlock from "../components/CtaBlock.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = t(locale).insights;
+const items = await getLocalized("insights", locale);
+---
+<BaseLayout locale={locale} title={s.pageTitle} description={s.pageDescription} alternates={alternates("insights")}>
+  <PageHeader label="insights" title={s.heading} intro={s.intro} />
+  <section class="container-x mt-14 grid gap-12 md:grid-cols-2">
+    {items.length ? items.map((e) => <InsightCard entry={e} locale={locale} />) : <p class="text-muted">{s.empty}</p>}
+  </section>
+  <CtaBlock locale={locale} />
+</BaseLayout>

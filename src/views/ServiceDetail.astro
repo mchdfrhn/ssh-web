@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { alternates, localizePath, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import { counterpartSlugs, getLocalized } from "../lib/content";
+import PageHeader from "../components/PageHeader.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+import WorkCard from "../components/WorkCard.astro";
+import CtaBlock from "../components/CtaBlock.astro";
+interface Props { entry: CollectionEntry<"services">; locale: Locale }
+const { entry, locale } = Astro.props;
+const d = entry.data;
+const s = t(locale);
+const alts = alternates("serviceDetail", await counterpartSlugs("services", d.key));
+const work = (await getLocalized("work", locale)).filter((w) => d.relatedWork.includes(w.data.key));
+const sectors = (await getLocalized("sectors", locale)).filter((x) => x.data.services.includes(d.key));
+---
+<BaseLayout locale={locale} title={`${d.title} — Surupan Software House`} description={d.summary} alternates={alts}>
+  <PageHeader label={s.nav.services.toLowerCase()} title={d.title} intro={d.summary} />
+
+  <section class="container-x mt-16 grid gap-12 lg:grid-cols-2">
+    <div data-reveal>
+      <SectionLabel index="01" label={s.common.scope.toLowerCase()} />
+      <ul class="mt-5 border-t border-line">{d.scope.map((x) => <li class="border-b border-line py-3.5">{x}</li>)}</ul>
+    </div>
+    <div data-reveal>
+      <SectionLabel index="02" label={s.common.deliverables.toLowerCase()} />
+      <ul class="mt-5 border-t border-line">{d.deliverables.map((x) => <li class="border-b border-line py-3.5 flex gap-3"><span class="mono text-accent" aria-hidden="true">+</span><span>{x}</span></li>)}</ul>
+    </div>
+  </section>
+
+  {work.length > 0 && (
+    <section class="container-x mt-24">
+      <SectionLabel index="03" label={s.common.relatedWork.toLowerCase()} />
+      <div class="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
+        {work.map((w, i) => <WorkCard entry={w} locale={locale} index={i + 1} />)}
+      </div>
+    </section>
+  )}
+
+  {d.faq.length > 0 && (
+    <section class="container-x mt-24">
+      <SectionLabel index="04" label={s.common.faq.toLowerCase()} />
+      <div class="mt-8 border-t border-line lg:w-9/12">
+        {d.faq.map((f) => (
+          <details class="group border-b border-line" data-reveal>
+            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-[17px] font-medium [&::-webkit-details-marker]:hidden">
+              {f.q}<span class="mono text-accent transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-5 text-muted leading-relaxed max-w-[65ch]">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {sectors.length > 0 && (
+    <section class="container-x mt-24">
+      <SectionLabel index="05" label={s.common.relatedSectors.toLowerCase()} />
+      <div class="mt-6 flex flex-wrap gap-2">
+        {sectors.map((x) => (
+          <a href={localizePath("sectorDetail", locale, { slug: x.data.pageSlug })} class="mono text-[13px] min-h-11 inline-flex items-center px-4 border border-line-strong text-muted hover:text-accent hover:border-accent">{x.data.title}</a>
+        ))}
+      </div>
+    </section>
+  )}
+  <CtaBlock locale={locale} />
+</BaseLayout>

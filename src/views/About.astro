@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { alternates, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import PageHeader from "../components/PageHeader.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+import ClientStrip from "../components/ClientStrip.astro";
+import CtaBlock from "../components/CtaBlock.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const a = t(locale).about;
+---
+<BaseLayout locale={locale} title={a.pageTitle} description={a.pageDescription} alternates={alternates("about")}>
+  <PageHeader label={t(locale).nav.about.toLowerCase()} title={a.heading} intro={a.intro} />
+  <section class="container-x mt-20">
+    <SectionLabel index="01" label={a.principlesTitle.toLowerCase()} />
+    <div class="mt-8 grid gap-px bg-line border border-line sm:grid-cols-2">
+      {a.principles.map((p, i) => (
+        <div class="bg-bg p-6 sm:p-8 flex flex-col gap-3" data-reveal>
+          <span class="mono text-[12px] text-accent">{String(i + 1).padStart(2, "0")}</span>
+          <h2 class="text-[22px] font-semibold tracking-[-0.03em]">{p.title}</h2>
+          <p class="text-muted leading-relaxed">{p.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="container-x mt-20">
+    <SectionLabel index="02" label={a.stackTitle.toLowerCase()} />
+    <ul class="mt-6 flex flex-wrap gap-2" data-reveal>
+      {a.stack.map((x) => <li class="mono text-[13px] px-3 py-2 border border-line-strong">{x}</li>)}
+    </ul>
+  </section>
+  <ClientStrip locale={locale} />
+  <CtaBlock locale={locale} />
+</BaseLayout>

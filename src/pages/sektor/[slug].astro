@@ -1,0 +1,11 @@
+---
+import V from "../../views/SectorDetail.astro";
+import { getLocalized } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const list = await getLocalized("sectors", "id");
+  return list.map((entry) => ({ params: { slug: entry.data.pageSlug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<V entry={entry} locale="id" />

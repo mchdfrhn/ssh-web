@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { alternates, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import { getLocalized } from "../lib/content";
+import PageHeader from "../components/PageHeader.astro";
+import ServiceRow from "../components/ServiceRow.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+import CtaBlock from "../components/CtaBlock.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = t(locale);
+const services = await getLocalized("services", locale);
+---
+<BaseLayout locale={locale} title={s.services.pageTitle} description={s.services.pageDescription} alternates={alternates("services")}>
+  <PageHeader label={s.nav.services.toLowerCase()} title={s.services.heading} intro={s.services.intro} />
+  <section class="container-x mt-14 border-b border-line">
+    {services.map((e, i) => <ServiceRow entry={e} index={i + 1} locale={locale} />)}
+  </section>
+  <section class="container-x mt-24">
+    <SectionLabel index="→" label={s.home.processLabel} />
+    <h2 class="mt-5 text-[30px] sm:text-[40px] font-semibold leading-[1.05] tracking-[-0.035em]" data-reveal>{s.home.processTitle}</h2>
+    <div class="mt-10"><ProcessSteps locale={locale} compact /></div>
+  </section>
+  <CtaBlock locale={locale} />
+</BaseLayout>

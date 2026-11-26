@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { alternates, type Locale } from "../i18n/routes";
+import { t } from "../i18n/ui";
+import PageHeader from "../components/PageHeader.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
+import SectionLabel from "../components/SectionLabel.astro";
+import CtaBlock from "../components/CtaBlock.astro";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const p = t(locale).process;
+---
+<BaseLayout locale={locale} title={p.pageTitle} description={p.pageDescription} alternates={alternates("process")}>
+  <PageHeader label={t(locale).nav.process.toLowerCase()} title={p.heading} intro={p.intro} />
+  <section class="container-x mt-16 border-b border-line"><ProcessSteps locale={locale} /></section>
+  <section class="container-x mt-24 grid gap-12 lg:grid-cols-2">
+    <div class="border border-line-strong bg-surface p-6 sm:p-8" data-reveal>
+      <SectionLabel index="01" label={p.receiveTitle.toLowerCase()} />
+      <ul class="mt-5 flex flex-col gap-3">{p.receive.map((x) => <li class="flex gap-3"><span class="mono text-accent" aria-hidden="true">+</span><span>{x}</span></li>)}</ul>
+    </div>
+    <div class="border border-line-strong bg-surface p-6 sm:p-8" data-reveal>
+      <SectionLabel index="02" label={p.guaranteeTitle.toLowerCase()} />
+      <ul class="mt-5 flex flex-col gap-3">{p.guarantee.map((x) => <li class="flex gap-3"><span class="mono text-accent" aria-hidden="true">+</span><span>{x}</span></li>)}</ul>
+    </div>
+  </section>
+  <CtaBlock locale={locale} />
+</BaseLayout>
