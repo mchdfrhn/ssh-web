@@ -5,11 +5,11 @@ interface Props { locale: Locale; compact?: boolean }
 const { locale, compact = false } = Astro.props;
 const steps = t(locale).process.steps;
 ---
-<ol class:list={["grid", compact ? "relative gap-px bg-line border border-line sm:grid-cols-2 lg:grid-cols-5" : "gap-0"]} data-steps>
-  {compact && <li class="step-progress" aria-hidden="true" data-step-progress></li>}
+<ol class:list={["grid", compact ? "rail relative gap-px bg-line border border-line max-sm:bg-transparent max-sm:border-0 sm:grid-cols-2 lg:grid-cols-5" : "gap-0"]} data-steps>
+  {compact && <li class="step-progress max-sm:hidden" aria-hidden="true" data-step-progress></li>}
   {steps.map((st, i) => (
     compact ? (
-      <li class="bg-bg p-5 flex flex-col gap-3 lg:min-h-[200px]" data-reveal>
+      <li class="bg-bg p-5 flex flex-col gap-3 max-sm:border max-sm:border-line lg:min-h-[200px]" data-reveal>
         <span class="mono text-[12px] text-accent">{String(i + 1).padStart(2, "0")}</span>
         <h3 class="text-[18px] font-semibold tracking-[-0.02em]">{st.title}</h3>
         <p class="text-[14px] text-muted leading-relaxed">{st.summary}</p>

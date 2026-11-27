@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Observer } from "gsap/Observer";
 
 /** Seconds each project stays on screen while auto-rotating. */
 const DWELL = 6;
@@ -13,7 +14,7 @@ const DWELL = 6;
 export function initShowcase(): void {
   const root = document.querySelector<HTMLElement>("[data-showcase]");
   if (!root) return;
-  gsap.registerPlugin(ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger, Observer);
   const all = (sel: string) => Array.from(root.querySelectorAll<HTMLElement>(sel));
   const media = all("[data-slide-media]");
   const slides = all("[data-slide]");
@@ -121,6 +122,28 @@ export function initShowcase(): void {
   root.addEventListener("focusout", (e) => {
     if (!root.contains(e.relatedTarget as Node)) (state.focus = false), sync();
   });
+  // Horizontal swipe on the screen area: left → next project, right → previous.
+  const swipe = root.querySelector<HTMLElement>("[data-swipe]");
+  if (swipe) {
+    let startX = 0;
+    let startY = 0;
+    Observer.create({
+      target: swipe,
+      type: "touch,pointer",
+      dragMinimum: 6,
+      onPress: (self) => {
+        startX = self.x ?? 0;
+        startY = self.y ?? 0;
+      },
+      onRelease: (self) => {
+        const dx = (self.x ?? 0) - startX;
+        const dy = (self.y ?? 0) - startY;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        go((current + (dx < 0 ? 1 : n - 1)) % n, true);
+      },
+    });
+  }
+
   document.addEventListener("visibilitychange", sync);
   ScrollTrigger.create({ trigger: root, start: "top bottom", end: "bottom top", onToggle: (self) => ((state.inView = self.isActive), sync()) });
   reduce.addEventListener("change", startTimer);

@@ -177,3 +177,20 @@ html.motion-off .step-progress { transform: none; }
 /* Hero showcase tabs only work with the script; hide them otherwise. */
 html:not(.js) .showcase-tabs { display: none; }
 html.motion-off [data-showcase-toggle] { display: none; }
+
+/* Mobile rail: card lists become a horizontal swipe row with a peek of the next card. */
+@media (max-width: 639px) {
+  .rail {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > :not([aria-hidden="true"]) { flex: 0 0 84%; scroll-snap-align: start; }
+}

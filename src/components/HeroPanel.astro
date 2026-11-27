@@ -23,13 +23,13 @@ const slides = showcase.flatMap((item) => {
   data-reveal
 >
   <!-- Window chrome -->
-  <div class="flex items-center gap-3 border-b border-line px-4 h-10 mono text-[11px] text-muted">
+  <div class="flex items-center gap-3 border-b border-line px-4 h-10 mono text-[12px] text-muted">
     <span class="flex gap-1.5" aria-hidden="true">
       <span class="size-2 rounded-full bg-line-strong"></span>
       <span class="size-2 rounded-full bg-line-strong"></span>
       <span class="size-2 rounded-full bg-line-strong"></span>
     </span>
-    <span class="relative min-w-0 flex-1 grid truncate">
+    <span class="relative min-w-0 flex-1 grid grid-cols-[minmax(0,1fr)]">
       {slides.map((sl, i) => (
         <span class="[grid-area:1/1] truncate" data-slide-part={i} aria-hidden={i === 0 ? undefined : "true"} hidden={i !== 0}>{sl.short} <span class="text-line-strong">/</span> {sl.entry.data.type.toLowerCase()}</span>
       ))}
@@ -38,7 +38,7 @@ const slides = showcase.flatMap((item) => {
   </div>
 
   <!-- Screens -->
-  <div class="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg">
+  <div class="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg touch-pan-y" data-swipe>
     {slides.map((sl, i) => (
       <div class="absolute inset-0" data-slide-media={i} hidden={i !== 0}>
         <Image
@@ -56,7 +56,7 @@ const slides = showcase.flatMap((item) => {
   </div>
 
   <!-- Story: all slides share one grid cell so the panel never changes height -->
-  <div class="grid">
+  <div class="grid grid-cols-[minmax(0,1fr)]">
     {slides.map((sl, i) => (
       <a
         href={sl.href}
@@ -72,19 +72,19 @@ const slides = showcase.flatMap((item) => {
           <p class="text-text font-medium" data-slide-line><span class="text-accent" aria-hidden="true">→ </span>{sl.after[locale]}</p>
         </div>
         <div class="flex items-center justify-between gap-4 border-t border-line pt-4" data-slide-line>
-          <p class="mono min-w-0 truncate text-[11px] text-muted">{sl.entry.data.stack.join(" / ")}</p>
-          <span class="mono shrink-0 text-[11px] text-accent group-hover:text-text transition-colors">{s.caseStudy} ↗</span>
+          <p class="mono min-w-0 truncate text-[12px] text-muted">{sl.entry.data.stack.join(" / ")}</p>
+          <span class="mono shrink-0 text-[12px] text-accent group-hover:text-text transition-colors">{s.caseStudy} ↗</span>
         </div>
       </a>
     ))}
   </div>
 
   <!-- Tabs: shown only when the script runs -->
-  <div class="showcase-tabs grid grid-cols-[repeat(3,1fr)_auto] border-t border-line mono text-[11px]">
+  <div class="showcase-tabs grid grid-cols-[repeat(3,minmax(0,1fr))_auto] border-t border-line mono text-[12px]">
     {slides.map((sl, i) => (
       <button
         type="button"
-        class="relative min-h-11 px-3 text-left text-muted aria-pressed:text-text hover:text-text border-r border-line"
+        class="relative min-h-11 truncate px-2 sm:px-3 text-left text-muted aria-pressed:text-text hover:text-text border-r border-line"
         aria-pressed={i === 0 ? "true" : "false"}
         aria-label={sl.entry.data.title}
         data-slide-tab={i}

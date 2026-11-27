@@ -38,9 +38,9 @@ const services = (await getLocalized("services", locale)).filter((x) => d.servic
     </div>
   </section>
   {work.length > 0 && (
-    <section class="container-x mt-24">
+    <section class="container-x mt-16 sm:mt-24">
       <SectionLabel index="03" label={s.common.relatedWork.toLowerCase()} />
-      <div class="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
+      <div class="rail mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
         {work.map((w, i) => <WorkCard entry={w} locale={locale} index={i + 1} />)}
       </div>
     </section>

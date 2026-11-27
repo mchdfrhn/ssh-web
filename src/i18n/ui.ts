@@ -18,6 +18,7 @@ const id = {
     close: "Tutup",
     language: "Bahasa",
     main: "Navigasi utama",
+    contact: "Hubungi",
     home: "Beranda Surupan",
   },
   common: {
@@ -62,7 +63,7 @@ const id = {
     caseStudy: "Lihat studi kasus",
     pause: "Jeda pergantian otomatis",
     play: "Lanjutkan pergantian otomatis",
-    heroFoot: ["4 proyek", "sistem · website · perawatan", "gulir ↓"],
+    heroFoot: ["sistem · website · perawatan", "gulir ↓"],
     clientsLabel: "Dipercaya oleh",
     workLabel: "proyek pilihan",
     workTitle: "Dari spreadsheet, berkas kertas, dan rekap manual — pindah ke satu sistem.",
@@ -265,6 +266,7 @@ const en: UiStrings = {
     close: "Close",
     language: "Language",
     main: "Main navigation",
+    contact: "Contact",
     home: "Surupan home",
   },
   common: {
@@ -309,7 +311,7 @@ const en: UiStrings = {
     caseStudy: "View case study",
     pause: "Pause auto-rotation",
     play: "Resume auto-rotation",
-    heroFoot: ["4 projects", "systems · websites · care", "scroll ↓"],
+    heroFoot: ["systems · websites · care", "scroll ↓"],
     clientsLabel: "Trusted by",
     workLabel: "selected work",
     workTitle: "Software that replaces spreadsheets, paper queues and manual reports.",

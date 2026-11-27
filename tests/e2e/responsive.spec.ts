@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const VIEWPORTS = [
+  [320, 568],
   [360, 740],
   [390, 844],
   [768, 1024],

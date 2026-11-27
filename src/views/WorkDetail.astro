@@ -31,7 +31,7 @@ const meta = [
       <dl class="mt-10 grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-4" data-reveal>
         {meta.map((m) => (
           <div class="bg-bg p-4 flex flex-col gap-1.5 min-w-0">
-            <dt class="mono text-[11px] text-muted">{m.k}</dt>
+            <dt class="mono text-[12px] text-muted">{m.k}</dt>
             <dd class="text-[14px] break-words">{m.v}</dd>
           </div>
         ))}
@@ -72,12 +72,12 @@ const meta = [
       </div>
     </section>
 
-    <section class="container-x mt-24">
+    <section class="container-x mt-16 sm:mt-24">
       <SectionLabel index="05" label={s.common.gallery.toLowerCase()} />
       <div class="mt-8 lg:w-10/12"><Gallery items={d.gallery.filter((g) => g.src.src !== d.cover.src)} /></div>
     </section>
 
-    <section class="container-x mt-24">
+    <section class="container-x mt-16 sm:mt-24">
       <a href={localizePath("workDetail", locale, { slug: next.data.pageSlug })} class="group block border-t border-line pt-8" data-reveal>
         <span class="mono text-[12px] text-muted">{s.common.next} →</span>
         <span class="mt-3 block text-[28px] sm:text-[40px] font-semibold tracking-[-0.035em] leading-tight group-hover:text-accent transition-colors">{next.data.title}</span>

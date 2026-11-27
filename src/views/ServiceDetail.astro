@@ -31,16 +31,16 @@ const sectors = (await getLocalized("sectors", locale)).filter((x) => x.data.ser
   </section>
 
   {work.length > 0 && (
-    <section class="container-x mt-24">
+    <section class="container-x mt-16 sm:mt-24">
       <SectionLabel index="03" label={s.common.relatedWork.toLowerCase()} />
-      <div class="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
+      <div class="rail mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
         {work.map((w, i) => <WorkCard entry={w} locale={locale} index={i + 1} />)}
       </div>
     </section>
   )}
 
   {d.faq.length > 0 && (
-    <section class="container-x mt-24">
+    <section class="container-x mt-16 sm:mt-24">
       <SectionLabel index="04" label={s.common.faq.toLowerCase()} />
       <div class="mt-8 border-t border-line lg:w-9/12">
         {d.faq.map((f) => (
@@ -56,7 +56,7 @@ const sectors = (await getLocalized("sectors", locale)).filter((x) => x.data.ser
   )}
 
   {sectors.length > 0 && (
-    <section class="container-x mt-24">
+    <section class="container-x mt-16 sm:mt-24">
       <SectionLabel index="05" label={s.common.relatedSectors.toLowerCase()} />
       <div class="mt-6 flex flex-wrap gap-2">
         {sectors.map((x) => (

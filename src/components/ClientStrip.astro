@@ -8,9 +8,9 @@ const logos = [
   { src: "/logos/sttpu.webp", alt: "STT Pekerjaan Umum", w: 188, h: 70, cls: "h-8 sm:h-9" },
 ];
 ---
-<section class="container-x mt-16 md:mt-20" aria-label={t(locale).home.clientsLabel}>
-  <div class="flex flex-wrap items-center gap-x-10 gap-y-6 border-y border-line py-6" data-wipe>
-    <p class="mono text-[12px] text-muted">{t(locale).home.clientsLabel}</p>
+<section class="container-x mt-12 md:mt-20" aria-label={t(locale).home.clientsLabel}>
+  <div class="flex flex-wrap items-center gap-x-8 sm:gap-x-10 gap-y-5 border-y border-line py-6" data-wipe>
+    <p class="mono text-[12px] text-muted basis-full sm:basis-auto">{t(locale).home.clientsLabel}</p>
     {logos.map((l) => (
       <img src={l.src} alt={l.alt} width={l.w} height={l.h} loading="lazy" class:list={[l.cls, "w-auto brightness-0 invert opacity-60"]} />
     ))}

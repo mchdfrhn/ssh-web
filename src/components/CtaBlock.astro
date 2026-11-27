@@ -7,7 +7,7 @@ interface Props { locale: Locale; index?: string }
 const { locale, index = "→" } = Astro.props;
 const s = t(locale).cta;
 ---
-<section class="container-x mt-24 md:mt-32">
+<section class="container-x mt-16 sm:mt-24 md:mt-32">
   <div class="border border-line-strong bg-surface p-6 sm:p-10 md:p-14 grid gap-8 md:grid-cols-12 items-end">
     <div class="md:col-span-8">
       <SectionLabel index={index} label={s.label} />

@@ -11,12 +11,12 @@ const sectors = await getLocalized("sectors", locale);
 const services = await getLocalized("services", locale);
 const year = new Date().getFullYear();
 const col = "flex flex-col gap-1 text-[14px]";
-const link = "text-muted hover:text-text inline-flex min-h-9 items-center";
+const link = "text-muted hover:text-text inline-flex min-h-11 items-center [overflow-wrap:anywhere] sm:min-h-9";
 const head = "mono text-[12px] text-muted mb-2";
 ---
-<footer class="mt-24 border-t border-line">
-  <div class="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
-    <div class="lg:col-span-4 flex flex-col gap-4">
+<footer class="mt-16 sm:mt-24 border-t border-line">
+  <div class="container-x grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-12">
+    <div class="col-span-2 lg:col-span-4 flex flex-col gap-4">
       <Wordmark locale={locale} />
       <p class="text-[14px] text-muted max-w-[32ch]">{s.footer.tagline}</p>
     </div>
