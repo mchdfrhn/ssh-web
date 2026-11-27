@@ -2,14 +2,14 @@
 key: internal-system-vs-spreadsheet
 pageSlug: kapan-butuh-sistem-internal
 title: Kapan bisnis butuh sistem internal, bukan spreadsheet lagi
-description: Spreadsheet adalah alat yang hebat — sampai tidak lagi. Lima tanda bahwa proses Anda sudah waktunya pindah ke sistem internal, dan cara memulainya tanpa proyek raksasa.
+description: Spreadsheet memang praktis — sampai prosesnya tumbuh terlalu besar. Lima tanda sudah waktunya pindah ke sistem internal, dan cara memulainya.
 date: 2026-11-20
 draft: false
 ---
 
-Hampir setiap sistem internal yang kami bangun berawal dari spreadsheet. Itu bukan kesalahan. Spreadsheet murah, fleksibel, dan semua orang bisa memakainya. Masalahnya muncul ketika proses yang tadinya kecil tumbuh, sementara alatnya tetap sama.
+Hampir semua sistem internal yang kami buat berawal dari spreadsheet. Itu wajar. Spreadsheet murah, fleksibel, dan semua orang bisa memakainya. Masalahnya muncul ketika proses yang tadinya kecil tumbuh, sementara alatnya tetap sama.
 
-Berikut lima tanda bahwa spreadsheet Anda sudah bekerja terlalu keras.
+Berikut lima tanda bahwa proses Anda sudah terlalu besar untuk ditangani spreadsheet.
 
 ## 1. Ada lebih dari satu "versi yang benar"
 
@@ -23,7 +23,7 @@ Kalau menyusun laporan bulanan berarti menggabungkan beberapa file, membersihkan
 
 ## 3. Status pekerjaan hanya diketahui satu orang
 
-Pengajuan, persetujuan, dan tindak lanjut sering hidup di kepala satu admin. Ketika orang itu cuti, prosesnya ikut berhenti. Sistem dengan alur persetujuan yang jelas membuat status setiap pengajuan terlihat — dan bisa dikirim otomatis ke orang yang menunggu, misalnya lewat WhatsApp.
+Pengajuan, persetujuan, dan tindak lanjut sering kali hanya diketahui satu admin. Begitu orang itu cuti, prosesnya ikut berhenti. Sistem dengan alur persetujuan yang jelas membuat status setiap pengajuan terlihat — dan bisa dikirim otomatis ke orang yang menunggu, misalnya lewat WhatsApp.
 
 ## 4. Kesalahan kecil berakibat besar
 
@@ -41,4 +41,4 @@ Pindah dari spreadsheet tidak harus berarti membangun semuanya sekaligus. Pendek
 2. **Pindahkan datanya dengan rapi.** Migrasi dari Excel adalah bagian penting — data lama harus masuk tanpa rusak.
 3. **Rilis, pakai, lalu perluas.** Setelah satu proses berjalan baik, proses berikutnya jauh lebih mudah ditambahkan.
 
-Spreadsheet tidak harus dibuang. Ia tetap berguna untuk analisis sekali jalan. Yang perlu dipindahkan adalah proses harian yang menjadi tulang punggung operasional Anda.
+Spreadsheet tidak perlu dibuang. Ia tetap berguna untuk analisis sesekali. Yang perlu dipindahkan adalah proses harian yang menjadi tulang punggung operasional Anda.

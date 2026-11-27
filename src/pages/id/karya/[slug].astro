@@ -1,0 +1,14 @@
+---
+import WorkDetail from "../../../views/WorkDetail.astro";
+import { getLocalized } from "../../../lib/content";
+
+export async function getStaticPaths() {
+  const list = await getLocalized("work", "id");
+  return list.map((entry, i) => ({
+    params: { slug: entry.data.pageSlug },
+    props: { entry, next: list[(i + 1) % list.length] },
+  }));
+}
+const { entry, next } = Astro.props;
+---
+<WorkDetail entry={entry} next={next} locale="id" />

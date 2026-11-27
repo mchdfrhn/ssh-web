@@ -17,10 +17,10 @@ test.describe("menu mobile", () => {
   });
 
   test("tautan di menu menuju halaman bahasa yang sama", async ({ page }) => {
-    await page.goto("/en/");
+    await page.goto("/");
     await page.locator("[data-menu-toggle]").click();
     await page.locator("#mobile-menu").getByRole("link", { name: /Work/ }).click();
-    await expect(page).toHaveURL(/\/en\/work\/$/);
+    await expect(page).toHaveURL(/\/work\/$/);
   });
 });
 

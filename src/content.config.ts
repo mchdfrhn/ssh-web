@@ -20,7 +20,6 @@ const work = defineCollection({
       approach: z.string(),
       built: z.array(z.string()).min(1),
       result: z.string().optional(),
-      metricKey: z.enum(["employees", "requests", "imports"]).optional(),
       stack: z.array(z.string()).min(1),
       duration: z.string().optional(),
       role: z.string().optional(),

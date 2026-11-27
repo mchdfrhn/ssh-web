@@ -36,13 +36,6 @@ const filters = [
   <CtaBlock locale={locale} />
 </BaseLayout>
 <script>
-  const group = document.querySelector("[data-filters]");
-  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-work-card]"));
-  group?.addEventListener("click", (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-filter]");
-    if (!btn) return;
-    const key = btn.dataset.filter;
-    group.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-    cards.forEach((c) => (c.hidden = key !== "all" && c.dataset.category !== key));
-  });
+  import { initWorkFilter } from "../scripts/work-filter";
+  initWorkFilter();
 </script>

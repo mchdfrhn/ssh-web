@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.use({ viewport: { width: 390, height: 844 } });
 
 test("submit kosong menampilkan error dan fokus ke nama", async ({ page }) => {
-  await page.goto("/mulai-proyek/");
+  await page.goto("/id/mulai-proyek/");
   await page.getByRole("button", { name: /Kirim lewat WhatsApp/ }).click();
   await expect(page.locator("[data-error-for]:not(:empty)")).toHaveCount(6);
   await expect(page.locator("#f-name")).toBeFocused();
@@ -12,7 +12,7 @@ test("submit kosong menampilkan error dan fokus ke nama", async ({ page }) => {
 
 test("isi valid membuka wa.me dengan pesan terformat", async ({ page }) => {
   await page.route("https://wa.me/**", (r) => r.abort());
-  await page.goto("/en/start-a-project/");
+  await page.goto("/start-a-project/");
   await page.fill("#f-name", "Ana & Co");
   await page.fill("#f-company", "PT A#B");
   await page.fill("#f-email", "ana@example.com");
@@ -31,7 +31,7 @@ test("isi valid membuka wa.me dengan pesan terformat", async ({ page }) => {
 
 test("JS form gagal dimuat: tombol kirim nonaktif dan data tidak masuk URL", async ({ page }) => {
   await page.route("**/*.js", (r) => r.abort());
-  await page.goto("/mulai-proyek/");
+  await page.goto("/id/mulai-proyek/");
   const submit = page.getByRole("button", { name: /Kirim lewat WhatsApp/ });
   await expect(submit).toBeDisabled();
   await page.fill("#f-name", "Ana");
@@ -43,6 +43,6 @@ test("JS form gagal dimuat: tombol kirim nonaktif dan data tidak masuk URL", asy
 });
 
 test("JS form termuat: tombol kirim aktif", async ({ page }) => {
-  await page.goto("/mulai-proyek/");
+  await page.goto("/id/mulai-proyek/");
   await expect(page.getByRole("button", { name: /Kirim lewat WhatsApp/ })).toBeEnabled();
 });

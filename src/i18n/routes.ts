@@ -1,5 +1,6 @@
 export type Locale = "id" | "en";
-export const locales: Locale[] = ["id", "en"];
+export const defaultLocale: Locale = "en";
+export const locales: Locale[] = ["en", "id"];
 
 export type RouteKey =
   | "home"
@@ -15,17 +16,17 @@ export type RouteKey =
   | "start";
 
 const table: Record<RouteKey, Record<Locale, string>> = {
-  home: { id: "/", en: "/en/" },
-  work: { id: "/karya/", en: "/en/work/" },
-  workDetail: { id: "/karya/:slug/", en: "/en/work/:slug/" },
-  services: { id: "/layanan/", en: "/en/services/" },
-  serviceDetail: { id: "/layanan/:slug/", en: "/en/services/:slug/" },
-  sectorDetail: { id: "/sektor/:slug/", en: "/en/sectors/:slug/" },
-  process: { id: "/cara-kerja/", en: "/en/process/" },
-  about: { id: "/tentang/", en: "/en/about/" },
-  insights: { id: "/insights/", en: "/en/insights/" },
-  insightDetail: { id: "/insights/:slug/", en: "/en/insights/:slug/" },
-  start: { id: "/mulai-proyek/", en: "/en/start-a-project/" },
+  home: { en: "/", id: "/id/" },
+  work: { en: "/work/", id: "/id/karya/" },
+  workDetail: { en: "/work/:slug/", id: "/id/karya/:slug/" },
+  services: { en: "/services/", id: "/id/layanan/" },
+  serviceDetail: { en: "/services/:slug/", id: "/id/layanan/:slug/" },
+  sectorDetail: { en: "/sectors/:slug/", id: "/id/sektor/:slug/" },
+  process: { en: "/process/", id: "/id/cara-kerja/" },
+  about: { en: "/about/", id: "/id/tentang/" },
+  insights: { en: "/insights/", id: "/id/insights/" },
+  insightDetail: { en: "/insights/:slug/", id: "/id/insights/:slug/" },
+  start: { en: "/start-a-project/", id: "/id/mulai-proyek/" },
 };
 
 export function localizePath(key: RouteKey, locale: Locale, params?: { slug: string }): string {
@@ -45,5 +46,5 @@ export function alternates(key: RouteKey, slugs?: Partial<Record<Locale, string>
 }
 
 export function localeFromPath(pathname: string): Locale {
-  return /^\/en(\/|$)/.test(pathname) ? "en" : "id";
+  return /^\/id(\/|$)/.test(pathname) ? "id" : "en";
 }

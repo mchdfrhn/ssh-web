@@ -14,7 +14,7 @@ const styles = {
   ghost: "border border-line-strong text-text hover:border-text",
 };
 ---
-<a href={href} class:list={[base, styles[variant], mono && "mono text-[13px]", cls]} {...rest}>
+<a href={href} class:list={[base, styles[variant], mono && "mono text-[13px]", cls]} data-magnetic={variant === "primary" ? "" : undefined} {...rest}>
   <slot />
-  <span aria-hidden="true">→</span>
+  <span aria-hidden="true" data-btn-arrow>→</span>
 </a>

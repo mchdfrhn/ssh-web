@@ -9,7 +9,7 @@ scope:
   - Backup terjadwal dan uji pemulihan
   - Perbaikan bug dan penyesuaian kecil
   - Pengembangan fitur lanjutan secara bertahap
-  - Bisa untuk sistem yang kami bangun maupun sistem yang sudah ada
+  - Berlaku untuk sistem buatan kami maupun sistem yang sudah Anda miliki
 deliverables:
   - Respons maksimal 1 hari kerja untuk isu umum
   - Isu kritis (sistem atau situs mati) direspons di hari yang sama pada jam kerja

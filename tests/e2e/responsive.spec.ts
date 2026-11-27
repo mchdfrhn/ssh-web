@@ -10,18 +10,18 @@ const VIEWPORTS = [
 
 const PATHS = [
   "/",
-  "/en/",
-  "/karya/",
-  "/karya/sipekad/",
-  "/layanan/",
-  "/layanan/sistem-aplikasi/",
-  "/sektor/properti/",
-  "/cara-kerja/",
-  "/tentang/",
+  "/id/",
+  "/id/karya/",
+  "/id/karya/sipekad/",
+  "/id/layanan/",
+  "/id/layanan/sistem-aplikasi/",
+  "/id/sektor/properti/",
+  "/id/cara-kerja/",
+  "/id/tentang/",
   "/insights/",
-  "/insights/kapan-butuh-sistem-internal/",
-  "/mulai-proyek/",
-  "/en/start-a-project/",
+  "/id/insights/kapan-butuh-sistem-internal/",
+  "/id/mulai-proyek/",
+  "/start-a-project/",
 ];
 
 for (const [w, h] of VIEWPORTS) {

@@ -15,7 +15,6 @@ built:
   - WhatsApp bot manager — QR pairing, test messages and message history
   - Automatic status notifications to students
 result: Hundreds of requests handled through one dashboard, with no paper queue.
-metricKey: requests
 stack: [React, Node.js, WhatsApp API]
 cover: ../../../assets/portfolio/sipekad/cover.jpeg
 coverAlt: SIPEKAD admin dashboard with KPI cards, a 30-day distribution chart and request status

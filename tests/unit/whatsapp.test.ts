@@ -20,10 +20,10 @@ describe("buildBriefMessage", () => {
   });
   test("field opsional kosong tidak ditulis", () => {
     const msg = buildBriefMessage(b, "id");
-    expect(msg).not.toMatch(/Timeline|Sumber/);
+    expect(msg).not.toMatch(/Target waktu|Tahu dari/);
     const withOpt = buildBriefMessage({ ...b, timeline: "1-3m", source: "LinkedIn" }, "id");
-    expect(withOpt).toContain("Timeline: 1–3 bulan");
-    expect(withOpt).toContain("Sumber: LinkedIn");
+    expect(withOpt).toContain("Target waktu: 1–3 bulan");
+    expect(withOpt).toContain("Tahu dari: LinkedIn");
   });
   test("pembuka bahasa Inggris", () => {
     const msg = buildBriefMessage(b, "en");

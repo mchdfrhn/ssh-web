@@ -20,7 +20,7 @@ const services = await getLocalized("services", locale);
   </section>
   <section class="container-x mt-24">
     <SectionLabel index="→" label={s.home.processLabel} />
-    <h2 class="mt-5 text-[30px] sm:text-[40px] font-semibold leading-[1.05] tracking-[-0.035em]" data-reveal>{s.home.processTitle}</h2>
+    <h2 class="mt-5 text-[30px] sm:text-[40px] font-semibold leading-[1.05] tracking-[-0.035em]" data-split>{s.home.processTitle}</h2>
     <div class="mt-10"><ProcessSteps locale={locale} compact /></div>
   </section>
   <CtaBlock locale={locale} />

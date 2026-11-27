@@ -26,17 +26,32 @@ test("konfigurasi valid", () => {
 });
 
 test.each([
-  ["/industri/klinik", "/layanan/"],
-  ["/industri/fnb/", "/layanan/"],
-  ["/industri/distributor", "/layanan/"],
-  ["/templates", "/karya/"],
-  ["/templates/", "/karya/"],
-  ["/templates/culinary-modern", "/karya/"],
+  // Before 2026-11-28 Indonesian lived at the root and English under /en/.
+  ["/en/", "/"],
+  ["/en", "/"],
+  ["/en/work/sipekad/", "/work/sipekad/"],
+  ["/en/start-a-project/", "/start-a-project/"],
+  ["/karya/", "/id/karya/"],
+  ["/karya/sipekad/", "/id/karya/sipekad/"],
+  ["/layanan/sistem-aplikasi/", "/id/layanan/sistem-aplikasi/"],
+  ["/sektor/properti/", "/id/sektor/properti/"],
+  ["/cara-kerja/", "/id/cara-kerja/"],
+  ["/tentang/", "/id/tentang/"],
+  ["/mulai-proyek/", "/id/mulai-proyek/"],
+  ["/insights/kapan-butuh-sistem-internal/", "/id/insights/kapan-butuh-sistem-internal/"],
+  // Legacy site
+  ["/industri/klinik", "/id/layanan/"],
+  ["/industri/fnb/", "/id/layanan/"],
+  ["/templates", "/id/karya/"],
+  ["/templates/", "/id/karya/"],
+  ["/templates/culinary-modern", "/id/karya/"],
 ])("URL lama %s dialihkan ke %s", (from, to) => {
   expect(resolve(from)).toBe(to);
 });
 
-test("URL baru tidak dialihkan", () => {
-  expect(resolve("/layanan/")).toBe("/layanan/");
-  expect(resolve("/karya/sipekad/")).toBe("/karya/sipekad/");
-});
+test.each(["/", "/work/", "/work/sipekad/", "/insights/", "/insights/when-you-need-an-internal-system/", "/id/", "/id/karya/sipekad/", "/id/insights/"])(
+  "URL baru %s tidak dialihkan",
+  (path) => {
+    expect(resolve(path)).toBe(path);
+  },
+);

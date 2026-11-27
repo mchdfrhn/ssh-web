@@ -15,10 +15,10 @@ const links = (["work", "services", "process", "about", "insights"] as const).ma
 }));
 const isActive = (href: string) => current.startsWith(href) && href !== localizePath("home", locale);
 ---
-<header class="relative z-40 border-b border-line bg-bg/90">
+<header class="sticky top-0 z-40 border-b border-line bg-bg/95" data-header>
   <div class="container-x flex h-16 items-center justify-between gap-6">
     <Wordmark locale={locale} />
-    <nav aria-label="Utama" class="hidden lg:flex items-center gap-1">
+    <nav aria-label={s.main} class="hidden lg:flex items-center gap-1">
       {links.map((l) => (
         <a
           href={l.href}

@@ -11,7 +11,7 @@ const href = localizePath("workDetail", locale, { slug: d.pageSlug });
 const cat = d.category === "system" ? s.filterSystem : s.filterWebsite;
 ---
 <a href={href} class="group flex flex-col gap-5" data-work-card data-category={d.category} data-reveal>
-  <div class="relative overflow-hidden border border-line-strong bg-surface aspect-[16/10]">
+  <div class="relative overflow-hidden border border-line-strong bg-surface aspect-[16/10]" data-media>
     <Image
       src={d.cover}
       alt={d.coverAlt}

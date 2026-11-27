@@ -28,14 +28,31 @@ html {
 }
 
 body {
+  position: relative;
   min-height: 100dvh;
-  background-image:
-    linear-gradient(var(--color-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-  background-size: var(--grid) var(--grid);
-  background-position: -1px -1px;
   overflow-x: clip;
 }
+
+/* Blueprint grid: only behind the top of the page, fading out before the
+   bordered content starts, so its lines never sit next to component borders. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 720px;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: var(--grid) var(--grid);
+  background-position: -1px -1px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 25%, transparent 75%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 25%, transparent 75%);
+}
+
+/* Clears the grid around a bordered panel so no grid line runs alongside its edge. */
+.grid-clear { box-shadow: 0 0 0 24px var(--color-bg); }
 
 ::selection {
   background: var(--accent);
@@ -89,6 +106,74 @@ body {
 
 /* Initial states only while JS-driven motion is expected (see BaseLayout inline script + scripts/motion.ts). */
 html.js:not(.motion-off) [data-reveal],
-html.js:not(.motion-off) [data-draw] { opacity: 0; }
+html.js:not(.motion-off) [data-draw],
+html.js:not(.motion-off) [data-wipe] { opacity: 0; }
 html.js:not(.motion-off):not(.motion-ready) [data-reveal-lines] [data-line] { transform: translateY(105%); }
-[data-count] { font-variant-numeric: tabular-nums; }
+
+/* ── Motion layer (scripts/motion.ts) ─────────────────────────────────────
+   Every hidden/initial state below is scoped to html.js:not(.motion-off), so
+   no-JS visitors and reduced-motion users always get the finished page. */
+html.js:not(.motion-off) [data-split] { opacity: 0; }
+html.js:not(.motion-off) [data-media] { clip-path: inset(100% 0 0 0); }
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 60;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  display: none;
+}
+html.motion-ready:not(.motion-off) .scroll-progress { display: block; }
+
+/* Brighter lime grid revealed around the pointer, over the faint base grid. */
+.grid-spotlight {
+  --mx: -999px;
+  --my: -999px;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 720px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(rgb(198 244 50 / 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(198 244 50 / 0.22) 1px, transparent 1px);
+  background-size: var(--grid) var(--grid);
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(circle 180px at var(--mx) var(--my), #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle 180px at var(--mx) var(--my), #000 0%, transparent 100%);
+}
+
+.scanline {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.step-progress {
+  position: absolute;
+  inset: -1px -1px auto -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+html:not(.js) .step-progress,
+html.motion-off .step-progress { transform: none; }
+
+/* SplitText line masks need room for descenders. */
+[data-split] .split-line { padding-bottom: 0.06em; }
+
+/* Hero showcase tabs only work with the script; hide them otherwise. */
+html:not(.js) .showcase-tabs { display: none; }
+html.motion-off [data-showcase-toggle] { display: none; }

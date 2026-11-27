@@ -16,7 +16,6 @@ built:
   - Payroll with PDF payslips
   - Self-service portal for staff
 result: Legacy data migrated without a single import error.
-metricKey: imports
 stack: [React, Hono, PostgreSQL, Docker]
 cover: ../../../assets/portfolio/ruang-sdm/cover.jpeg
 coverAlt: RuangSDM dashboard

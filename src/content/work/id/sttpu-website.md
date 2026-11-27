@@ -6,8 +6,8 @@ client: STTPU
 category: website
 type: Website institusi
 year: "2026"
-summary: Website kampus yang modern dengan berita, filter kategori, dan profil tiga program studi.
-problem: Kampus membutuhkan website resmi yang mencerminkan kualitasnya kepada calon mahasiswa, dengan berita yang mudah dikelola dan informasi program studi yang jelas.
+summary: Website kampus yang modern, lengkap dengan berita per kategori dan profil tiga program studi.
+problem: Kampus membutuhkan website resmi yang menunjukkan kualitasnya kepada calon mahasiswa, dengan berita yang mudah diperbarui dan informasi program studi yang jelas.
 approach: Kami merancang website institusi dengan carousel berita di halaman utama, halaman berita dengan filter kategori, dan profil program studi, dikelola lewat CMS.
 built:
   - Hero dengan carousel berita dan statistik kampus

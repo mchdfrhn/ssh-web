@@ -9,7 +9,7 @@ test.describe("tanpa JS", () => {
   test("semua konten terlihat", async ({ page }) => {
     await page.goto("/");
     expect(new Set(await opacities(page))).toEqual(new Set(["1"]));
-    await expect(page.locator("[data-hero-panel]")).toContainText("140+");
+    await expect(page.locator("[data-hero-panel]")).toContainText("PUSDATIN");
   });
 });
 
@@ -19,7 +19,7 @@ test.describe("reduced motion", () => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveClass(/motion-off/);
     expect(new Set(await opacities(page))).toEqual(new Set(["1"]));
-    await expect(page.locator("[data-hero-panel]")).toContainText("140+");
+    await expect(page.locator("[data-hero-panel]")).toContainText("PUSDATIN");
   });
 });
 
@@ -32,9 +32,10 @@ test.describe("normal mobile", () => {
     await last.scrollIntoViewIfNeeded();
     await expect.poll(() => last.evaluate((e) => getComputedStyle(e).opacity), { timeout: 2000 }).toBe("1");
   });
-  test("angka count-up berakhir di nilai asli", async ({ page }) => {
+  test("showcase berganti otomatis ke proyek berikutnya", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("[data-hero-panel] [data-count]").first()).toHaveText("140+", { timeout: 3000 });
+    await expect(page.locator('[data-slide-tab="1"]')).toHaveAttribute("aria-pressed", "true", { timeout: 9000 });
+    await expect(page.locator('[data-slide="1"]')).toBeVisible();
   });
 });
 

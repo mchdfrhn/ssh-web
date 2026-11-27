@@ -12,7 +12,7 @@ const s = t(locale).insights;
 const items = await getLocalized("insights", locale);
 ---
 <BaseLayout locale={locale} title={s.pageTitle} description={s.pageDescription} alternates={alternates("insights")}>
-  <PageHeader label="insights" title={s.heading} intro={s.intro} />
+  <PageHeader label={t(locale).nav.insights.toLowerCase()} title={s.heading} intro={s.intro} />
   <section class="container-x mt-14 grid gap-12 md:grid-cols-2">
     {items.length ? items.map((e) => <InsightCard entry={e} locale={locale} />) : <p class="text-muted">{s.empty}</p>}
   </section>

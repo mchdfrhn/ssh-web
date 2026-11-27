@@ -2,18 +2,78 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/en/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path*/",
+      "destination": "/:path*/",
+      "permanent": true
+    },
+    {
+      "source": "/karya/",
+      "destination": "/id/karya/",
+      "permanent": true
+    },
+    {
+      "source": "/karya/:slug/",
+      "destination": "/id/karya/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/layanan/",
+      "destination": "/id/layanan/",
+      "permanent": true
+    },
+    {
+      "source": "/layanan/:slug/",
+      "destination": "/id/layanan/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/sektor/:slug/",
+      "destination": "/id/sektor/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/cara-kerja/",
+      "destination": "/id/cara-kerja/",
+      "permanent": true
+    },
+    {
+      "source": "/tentang/",
+      "destination": "/id/tentang/",
+      "permanent": true
+    },
+    {
+      "source": "/mulai-proyek/",
+      "destination": "/id/mulai-proyek/",
+      "permanent": true
+    },
+    {
+      "source": "/insights/kapan-butuh-sistem-internal/",
+      "destination": "/id/insights/kapan-butuh-sistem-internal/",
+      "permanent": true
+    },
+    {
+      "source": "/insights/apa-yang-harus-diterima-saat-serah-terima/",
+      "destination": "/id/insights/apa-yang-harus-diterima-saat-serah-terima/",
+      "permanent": true
+    },
+    {
       "source": "/industri/:slug/",
-      "destination": "/layanan/",
+      "destination": "/id/layanan/",
       "permanent": true
     },
     {
       "source": "/templates/",
-      "destination": "/karya/",
+      "destination": "/id/karya/",
       "permanent": true
     },
     {
       "source": "/templates/:path*/",
-      "destination": "/karya/",
+      "destination": "/id/karya/",
       "permanent": true
     }
   ],

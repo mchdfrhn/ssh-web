@@ -1,27 +1,110 @@
 ---
-import type { Locale } from "../i18n/routes";
+import { Image } from "astro:assets";
+import { localizePath, type Locale } from "../i18n/routes";
 import { t } from "../i18n/ui";
-import { metrics } from "../data/metrics";
+import { showcase } from "../data/showcase";
 import { getLocalized } from "../lib/content";
 interface Props { locale: Locale; class?: string }
 const { locale, class: cls = "" } = Astro.props;
 const s = t(locale).home;
 const work = await getLocalized("work", locale);
-const titleOf = (key: string) => work.find((w) => w.data.key === key)?.data.title ?? key;
-const rows = Object.values(metrics).map((m) => ({ ...m, project: titleOf(m.workKey) }));
+const slides = showcase.flatMap((item) => {
+  const entry = work.find((w) => w.data.key === item.workKey);
+  if (!entry) return [];
+  return [{ ...item, entry, href: localizePath("workDetail", locale, { slug: entry.data.pageSlug }) }];
+});
 ---
-<div class:list={["border border-line-strong bg-surface/80 mono", cls]} data-hero-panel data-reveal>
-  <div class="flex items-center justify-between border-b border-line px-4 py-3 text-[11px] text-muted">
-    <span>{s.panelTitle}</span>
-    <span class="flex items-center gap-2 text-accent"><span class="size-1.5 bg-accent" aria-hidden="true"></span>{s.panelStatus}</span>
+<section
+  class:list={["relative grid-clear border border-line-strong bg-surface", cls]}
+  aria-roledescription="carousel"
+  aria-label={s.showcaseLabel}
+  data-hero-panel
+  data-showcase
+  data-reveal
+>
+  <!-- Window chrome -->
+  <div class="flex items-center gap-3 border-b border-line px-4 h-10 mono text-[11px] text-muted">
+    <span class="flex gap-1.5" aria-hidden="true">
+      <span class="size-2 rounded-full bg-line-strong"></span>
+      <span class="size-2 rounded-full bg-line-strong"></span>
+      <span class="size-2 rounded-full bg-line-strong"></span>
+    </span>
+    <span class="relative min-w-0 flex-1 grid truncate">
+      {slides.map((sl, i) => (
+        <span class="[grid-area:1/1] truncate" data-slide-part={i} aria-hidden={i === 0 ? undefined : "true"} hidden={i !== 0}>{sl.short} <span class="text-line-strong">/</span> {sl.entry.data.type.toLowerCase()}</span>
+      ))}
+    </span>
+    <span class="flex items-center gap-2 text-accent"><span class="size-1.5 bg-accent" aria-hidden="true" data-pulse></span>{s.panelStatus}</span>
   </div>
-  <ul class="divide-y divide-line">
-    {rows.map((r) => (
-      <li class="px-4 py-4 sm:py-5 grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1">
-        <span class="text-[28px] sm:text-[34px] font-medium tracking-[-0.03em] text-text tabular-nums" data-count>{r.value}</span>
-        <span class="text-[12px] text-text">{r.label[locale]}</span>
-        <span class="col-span-2 text-[11px] text-muted truncate">{r.project}</span>
-      </li>
+
+  <!-- Screens -->
+  <div class="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg">
+    {slides.map((sl, i) => (
+      <div class="absolute inset-0" data-slide-media={i} hidden={i !== 0}>
+        <Image
+          src={sl.entry.data.cover}
+          alt={sl.entry.data.coverAlt}
+          widths={[480, 720, 960]}
+          sizes="(min-width: 1024px) 480px, 100vw"
+          loading={i === 0 ? "eager" : "lazy"}
+          class="h-full w-full object-cover object-top"
+        />
+      </div>
     ))}
-  </ul>
-</div>
+    <span class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bg/70 to-transparent" aria-hidden="true"></span>
+    <span class="scanline" aria-hidden="true" data-scanline></span>
+  </div>
+
+  <!-- Story: all slides share one grid cell so the panel never changes height -->
+  <div class="grid">
+    {slides.map((sl, i) => (
+      <a
+        href={sl.href}
+        class="group [grid-area:1/1] flex flex-col gap-4 p-5 sm:p-6"
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${i + 1} / ${slides.length}: ${sl.entry.data.title}`}
+        data-slide={i}
+        hidden={i !== 0}
+      >
+        <div class="flex flex-col gap-2 text-[15px] sm:text-[16px] leading-snug">
+          <p class="text-muted line-through decoration-line-strong" data-slide-line>{sl.before[locale]}</p>
+          <p class="text-text font-medium" data-slide-line><span class="text-accent" aria-hidden="true">→ </span>{sl.after[locale]}</p>
+        </div>
+        <div class="flex items-center justify-between gap-4 border-t border-line pt-4" data-slide-line>
+          <p class="mono min-w-0 truncate text-[11px] text-muted">{sl.entry.data.stack.join(" / ")}</p>
+          <span class="mono shrink-0 text-[11px] text-accent group-hover:text-text transition-colors">{s.caseStudy} ↗</span>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <!-- Tabs: shown only when the script runs -->
+  <div class="showcase-tabs grid grid-cols-[repeat(3,1fr)_auto] border-t border-line mono text-[11px]">
+    {slides.map((sl, i) => (
+      <button
+        type="button"
+        class="relative min-h-11 px-3 text-left text-muted aria-pressed:text-text hover:text-text border-r border-line"
+        aria-pressed={i === 0 ? "true" : "false"}
+        aria-label={sl.entry.data.title}
+        data-slide-tab={i}
+      >
+        <span class="absolute inset-x-0 top-0 h-0.5 bg-line" aria-hidden="true"></span>
+        <span class="absolute inset-x-0 top-0 h-0.5 bg-accent origin-left" style="transform: scaleX(0)" aria-hidden="true" data-slide-progress></span>
+        {sl.short}
+      </button>
+    ))}
+    <button
+      type="button"
+      class="min-h-11 min-w-11 px-3 text-muted hover:text-text"
+      aria-label={s.pause}
+      data-label-pause={s.pause}
+      data-label-play={s.play}
+      data-showcase-toggle
+    ><span aria-hidden="true" data-toggle-icon>❚❚</span></button>
+  </div>
+</section>
+<script>
+  import { initShowcase } from "../scripts/showcase";
+  initShowcase();
+</script>
